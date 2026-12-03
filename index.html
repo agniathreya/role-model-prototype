@@ -14,17 +14,8 @@ body{margin:0;background:var(--page);color:var(--pink);font:16px/1.5 Nunito,syst
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
 :focus-visible{outline:3px solid #7b7ff0;outline-offset:2px}
-.wrap{min-height:100vh;display:grid;grid-template-columns:minmax(0,380px) auto;gap:56px;justify-content:center;align-items:center;padding:40px 24px}
-.guide h1{font-size:40px;line-height:1.05;margin:0 0 10px;font-weight:900;text-wrap:balance}
-.guide p{margin:0 0 20px;color:var(--pmut)}
-.guide ol{margin:0 0 22px;padding:0;list-style:none;display:grid;gap:12px}
-.guide li{background:light-dark(#fff,#1d1f38);border-radius:14px;padding:12px 14px}
-.guide li b{display:block}.guide li span{font-size:14px;color:var(--pmut)}
-.guide .lvl{font-size:13px;font-weight:800;color:var(--pri);margin-left:6px}
-:root .guide .lvl{color:light-dark(#3b3fb6,#a7aaff)}
-.rst{background:var(--pri);color:#fff;font-weight:800;padding:12px 18px;border-radius:12px;min-height:44px}
-.note{font-size:13px;margin-top:14px;color:var(--pmut)}
-.phone{width:390px;height:844px;border-radius:54px;background:#0d0e18;padding:12px;box-shadow:0 30px 60px -20px #1b1d4a66,0 0 0 2px #2a2c44}
+.wrap{position:relative;height:100vh;height:100dvh;overflow:hidden}
+.phone{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:390px;height:844px;flex:none;transform-origin:center;border-radius:54px;background:#0d0e18;padding:12px;box-shadow:0 30px 60px -20px #1b1d4a66,0 0 0 2px #2a2c44}
 .app{position:relative;height:100%;border-radius:43px;overflow:hidden;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;color-scheme:light}
 .sb{height:50px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:6px 30px 0 34px;font-weight:800;font-size:15px}
 .sb i{display:inline-block;width:25px;height:12px;border:2px solid currentColor;border-radius:4px;position:relative}
@@ -145,23 +136,10 @@ textarea.inp{min-height:130px;resize:none;line-height:1.4}
 #toast.show{opacity:1;translate:0 0;pointer-events:auto}
 #toast .ic{color:#ffc552}#toast button{margin-left:auto;color:#a7aaff;font-weight:900;min-height:40px;padding:0 6px}
 .tag{font-size:12px;color:var(--mut);text-align:center;margin-top:16px}
+@media (max-width:460px){.phone{position:static;width:100vw;height:100dvh;border-radius:0;padding:0;box-shadow:none;transform:none!important}.app{border-radius:0}.island{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media (max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);gap:28px;justify-items:center}.guide{max-width:520px;order:2}}
-@media (max-width:460px){.wrap{padding:0}.phone{width:100vw;height:100dvh;border-radius:0;padding:0;box-shadow:none}.app{border-radius:0}.island,.guide{display:none}}
 </style></head><body>
 <div class="wrap">
-<section class="guide">
-<h1>Role Model: high-fidelity prototype</h1>
-<p>A training app that helps people spot AI-powered scams before they act. Tap through the phone to try the four task flows. All data is made up.</p>
-<ol>
-<li><b>Practice a scenario<span class="lvl">Simple</span></b><span>Home, tap a scenario card, read the chat, pick an answer, read the outcome.</span></li>
-<li><b>See your streak and badges<span class="lvl">Simple</span></b><span>Tap Profile in the bottom bar or the streak button.</span></li>
-<li><b>Edit trusted contacts<span class="lvl">Moderate</span></b><span>Tap Edit trusted contacts on Home, then add, edit or remove someone.</span></li>
-<li><b>Check a real message<span class="lvl">Complex</span></b><span>Tap Check a real message, describe it, answer the questions, then call a trusted contact.</span></li>
-</ol>
-<button class="rst" id="rst">Reset prototype</button>
-<p class="note">CSCI 4800 · Group 5 · Achiu, Athreya, Malimban, Rathod</p>
-</section>
 <div class="phone"><div class="app" id="app">
 <div class="island"></div>
 <div class="sb"><span id="clk">9:41</span><span style="display:flex;gap:6px;align-items:center">
@@ -694,7 +672,18 @@ ${evergreen.why.length ? `<ul>${evergreen.why.map(elfShoe => `<li>${elfShoe}</li
         return lightTheTree();
     }
   });
-  findElf('#rst').addEventListener('click', freshSnow);
   freshSnow();
+}
+</script>
+<script>
+{
+  const snowGlobe = document.querySelector('.phone');
+  const fitTheTree = () => {
+    if (innerWidth <= 460) { snowGlobe.style.transform = ''; return; }
+    const tinselScale = Math.min(1, (innerHeight - 40) / 844, (innerWidth - 32) / 390);
+    snowGlobe.style.transform = `translate(-50%, -50%) scale(${tinselScale})`;
+  };
+  addEventListener('resize', fitTheTree);
+  fitTheTree();
 }
 </script></body></html>
