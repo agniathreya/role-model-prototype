@@ -358,10 +358,11 @@ textarea.inp{min-height:130px;resize:none;line-height:1.4}
   };
   const returnSleigh = () => {
     if (northPole.stack.length > 1) northPole.stack.pop();
+    else northPole.stack = [['home', {}]];
     lightTheTree();
   };
   const landOnRoof = blitzen => {
-    northPole.stack = [[blitzen, {}]];
+    northPole.stack = blitzen === 'home' ? [['home', {}]] : [['home', {}], [blitzen, {}]];
     lightTheTree();
   };
   const elfInitials = tinsel => tinsel.replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean).slice(0, 2).map(holly => holly[0]).join('').toUpperCase() || '?';
@@ -403,7 +404,7 @@ textarea.inp{min-height:130px;resize:none;line-height:1.4}
         const fruitcake = northPole.badges.has(poinsettia.id);
         return `<div class="bdg ${fruitcake ? '' : 'off'}"><span style="--bc:${poinsettia.c}">${hangOrnament(fruitcake ? poinsettia.i : 'lock')}</span>${poinsettia.n}</div>`;
       }).join('')}</div>
-<div class="hd"><h3>Trusted contacts</h3><button class="mini" data-root="contacts">${hangOrnament('pen')}Edit</button></div>
+<div class="hd"><h3>Trusted contacts</h3><button class="mini" data-go="contacts">${hangOrnament('pen')}Edit</button></div>
 <div class="list">${northPole.contacts.map((carol, angel) => `<div class="li"><span class="av" style="--c:${wrappingPaper[angel % 5]}">${elfInitials(carol.n)}</span><span class="ct"><b>${scrubChimney(carol.n)}</b><small>${scrubChimney(carol.r)}</small></span></div>`).join('') || '<div class="li">No trusted contacts yet.</div>'}</div></div>${garlandTabs('profile')}`;
     },
     contacts: () => wreathHeader('Trusted contacts', 'People you can call to check a message') + `<div class="body">
