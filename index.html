@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Role Model Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--page:light-dark(#e8e9f7,#121327);--pink:light-dark(#1d1f2e,#e8e9f7);--pmut:light-dark(#4d5268,#a9acc6);
+--pri:#3b3fb6;--pri-d:#2c2f93;--pri2:#eceeff;--ink:#1d1f2e;--mut:#555a6e;--line:#e2e4ee;--bg:#f6f6fb;
+--ok:#18794e;--okbg:#e3f4ea;--warn:#8f5300;--warnbg:#fff1d6;--bad:#c22f2d;--badbg:#fde6e5}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--pink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid #7b7ff0;outline-offset:2px}
+.wrap{min-height:100vh;display:grid;grid-template-columns:minmax(0,380px) auto;gap:56px;justify-content:center;align-items:center;padding:40px 24px}
+.guide h1{font-size:40px;line-height:1.05;margin:0 0 10px;font-weight:900;text-wrap:balance}
+.guide p{margin:0 0 20px;color:var(--pmut)}
+.guide ol{margin:0 0 22px;padding:0;list-style:none;display:grid;gap:12px}
+.guide li{background:light-dark(#fff,#1d1f38);border-radius:14px;padding:12px 14px}
+.guide li b{display:block}.guide li span{font-size:14px;color:var(--pmut)}
+.guide .lvl{font-size:13px;font-weight:800;color:var(--pri);margin-left:6px}
+:root .guide .lvl{color:light-dark(#3b3fb6,#a7aaff)}
+.rst{background:var(--pri);color:#fff;font-weight:800;padding:12px 18px;border-radius:12px;min-height:44px}
+.note{font-size:13px;margin-top:14px;color:var(--pmut)}
+.phone{width:390px;height:844px;border-radius:54px;background:#0d0e18;padding:12px;box-shadow:0 30px 60px -20px #1b1d4a66,0 0 0 2px #2a2c44}
+.app{position:relative;height:100%;border-radius:43px;overflow:hidden;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;color-scheme:light}
+.sb{height:50px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:6px 30px 0 34px;font-weight:800;font-size:15px}
+.sb i{display:inline-block;width:25px;height:12px;border:2px solid currentColor;border-radius:4px;position:relative}
+.sb i::after{content:"";position:absolute;inset:1px 5px 1px 1px;background:currentColor;border-radius:1px}
+.island{position:absolute;top:11px;left:50%;translate:-50% 0;width:120px;height:34px;background:#000;border-radius:20px;z-index:5}
+.dark{background:#262a6e}.dark .sb{color:#fff}
+.nw{white-space:nowrap}
+#scr{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.body{flex:1;overflow-y:auto;padding:4px 20px 24px}
+.hi{height:5px;width:134px;border-radius:3px;background:#1d1f2e;position:absolute;bottom:8px;left:50%;translate:-50% 0;z-index:9}
+.dark .hi{background:#fff}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic.fill{fill:currentColor;stroke-width:1.5}
+.top{display:flex;align-items:center;justify-content:space-between;padding:6px 20px 10px}
+.brand{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:900;color:var(--pri)}
+.logo{width:36px;height:36px;border-radius:11px;background:var(--pri);color:#fff;display:grid;place-items:center}
+.streak{display:flex;align-items:center;gap:5px;background:var(--warnbg);color:var(--warn);font-weight:800;font-size:14px;padding:8px 12px;border-radius:20px;min-height:40px}
+.streak .ic{color:#e66b1a}
+.nav{display:flex;align-items:center;gap:6px;padding:4px 12px 10px;border-bottom:1px solid var(--line);background:#fff}
+.nav .bk{display:flex;align-items:center;gap:2px;color:var(--pri);font-weight:700;min-height:44px;padding:0 6px}
+.nav .tt{flex:1;line-height:1.2}.nav .tt b{display:block;font-size:17px}.nav .tt small{color:var(--mut);font-size:13px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--c,#3b3fb6);color:#fff;display:grid;place-items:center;font-weight:800;flex:none;font-size:15px}
+h2{font-size:24px;line-height:1.15;margin:12px 0 4px;font-weight:900;text-wrap:balance}
+h3{font-size:17px;margin:22px 0 10px;font-weight:800}
+.lead{color:var(--mut);margin:0 0 16px}
+.cards{display:grid;gap:10px}
+.card{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:14px;width:100%;min-height:76px;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--pri)}.card:active{transform:scale(.98)}
+.thumb{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);flex:none}
+.ct{flex:1}.ct b{display:block;font-size:17px;line-height:1.25}.ct small{color:var(--mut);font-size:14px}
+.done{color:var(--ok);font-weight:800}
+.chev{color:#9a9eb3}
+.checkbig{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--pri);color:#fff;border-radius:20px;padding:18px 16px;margin-top:18px;min-height:84px}
+.checkbig .ic{width:30px;height:30px}.checkbig b{display:block;font-size:19px}.checkbig small{opacity:.88;font-size:14px;line-height:1.3;display:block}
+.sec{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#fff;border:1.5px solid var(--pri);color:var(--pri);font-weight:800;border-radius:16px;min-height:52px;margin-top:10px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid var(--line);padding:6px 4px 26px;flex:none}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;color:#80849a;min-height:48px}
+.tab.on{color:var(--pri)}
+.chat{background:#eef0f7;display:flex;flex-direction:column;gap:8px;padding:14px 14px 28px}
+.day{align-self:center;font-size:12px;font-weight:700;color:var(--mut);background:#fff;border-radius:10px;padding:2px 10px}
+.bub{max-width:82%;padding:10px 14px;border-radius:18px;font-size:16px;line-height:1.4;animation:pop .25s ease-out}
+.in{background:#fff;align-self:flex-start;border-bottom-left-radius:6px;box-shadow:0 1px 1px #0000000d}
+.out{background:var(--pri);color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
+.bub small{display:block;font-size:12px;font-weight:800;color:var(--pri);margin-bottom:2px}
+.typing{display:flex;gap:4px;padding:14px}.typing i{width:7px;height:7px;border-radius:50%;background:#a3a7bb;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{50%{opacity:.25}}@keyframes pop{from{opacity:0;translate:0 6px}}
+.ask{background:#fff;border-radius:18px;padding:14px;margin-top:6px;animation:pop .25s ease-out}
+.ask p{margin:0 0 10px;font-weight:800;font-size:17px}
+.opt{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-top:8px;min-height:56px;background:#fff;font-weight:700}
+.opt:hover{border-color:var(--pri);background:var(--pri2)}
+.opt .k{width:30px;height:30px;border-radius:9px;background:var(--pri2);color:var(--pri);display:grid;place-items:center;font-weight:900;flex:none}
+.res{border-radius:18px;padding:16px;margin-top:6px;animation:pop .25s ease-out;background:#fff;border:2px solid var(--vc)}
+.pill{display:inline-flex;align-items:center;gap:5px;font-weight:800;font-size:13px;padding:4px 10px;border-radius:20px;background:var(--vb);color:var(--vc)}
+.res h4{font-size:20px;margin:8px 0 4px}.res p{margin:0 0 10px}
+.clues{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.clues li{display:flex;gap:8px;align-items:flex-start;font-size:15px}.clues .ic{color:var(--bad);width:18px;height:18px;margin-top:3px}
+.v-safe{--vc:var(--ok);--vb:var(--okbg)}.v-risky{--vc:var(--warn);--vb:var(--warnbg)}.v-scam{--vc:var(--bad);--vb:var(--badbg)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--pri);color:#fff;font-weight:800;border-radius:14px;min-height:52px;padding:0 14px;width:100%;font-size:16px}
+.btn:hover{background:var(--pri-d)}.btn:disabled{background:#b9bbd6;cursor:not-allowed}
+.btn.ghost{background:var(--pri2);color:var(--pri)}.btn.red{background:var(--bad)}
+.me{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 0 4px}
+.me .av{width:84px;height:84px;font-size:30px}.me b{font-size:21px;margin-top:8px}.me small{color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.stat{background:#fff;border-radius:16px;padding:12px 6px;text-align:center;border:1.5px solid var(--line)}
+.stat b{display:block;font-size:26px;line-height:1.1;color:var(--pri)}.stat span{font-size:13px;color:var(--mut);font-weight:700}
+.stat.fire b{color:#e66b1a}
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.bdg{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:700;text-align:center;line-height:1.2}
+.bdg span{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--bc,#e6e7ef);color:#fff}
+.bdg.off span{background:#e6e7ef;color:#a0a4b8}.bdg.off{color:#8a8ea4}
+.list{background:#fff;border-radius:18px;border:1.5px solid var(--line);overflow:hidden}
+.li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--line)}.li:first-child{border-top:0}
+.li .ct b{font-size:16px}
+.mini{display:flex;align-items:center;gap:4px;font-weight:800;font-size:14px;color:var(--pri);background:var(--pri2);border-radius:10px;padding:0 10px;min-height:40px}
+.mini.del{color:var(--bad);background:var(--badbg)}
+.hd{display:flex;justify-content:space-between;align-items:center}.hd h3{margin-bottom:10px}
+label.f{display:block;font-weight:800;margin:16px 0 6px}
+.inp{width:100%;font-size:16px;border:1.5px solid #c9ccdc;border-radius:12px;padding:12px 14px;background:#fff}
+.inp:focus{border-color:var(--pri);outline:none;box-shadow:0 0 0 3px #3b3fb633}
+textarea.inp{min-height:130px;resize:none;line-height:1.4}
+.help{font-size:14px;color:var(--mut);margin-top:4px}.err{font-size:14px;color:var(--bad);font-weight:700;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:0 14px;min-height:42px;font-weight:700;display:flex;align-items:center;gap:6px}
+.chip.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.steps{display:flex;gap:6px;margin:10px 0 2px}.steps i{flex:1;height:6px;border-radius:3px;background:#dcdeea}.steps i.on{background:var(--pri)}
+.stp{font-size:13px;font-weight:800;color:var(--mut)}
+.link{color:var(--pri);font-weight:800;text-decoration:underline;min-height:40px}
+.qq{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-top:10px}
+.qq p{margin:0 0 10px;font-weight:700}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg button{border:1.5px solid var(--line);border-radius:11px;min-height:44px;font-weight:800}
+.seg button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.foot{padding:12px 20px 30px;background:var(--bg);border-top:1px solid var(--line);flex:none}
+.risk{border-radius:18px;padding:16px;background:var(--vb);color:var(--ink);margin-top:10px}
+.risk .big{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:900;color:var(--vc)}
+.risk .big .ic{width:30px;height:30px}
+.risk ul{margin:10px 0 0;padding-left:20px}
+.quote{font-size:14px;color:var(--mut);border-left:3px solid var(--line);padding-left:10px;margin-top:10px;font-style:italic;overflow-wrap:anywhere}
+.do{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.do li{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px}
+.do li::before{counter-increment:s;content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--pri);color:#fff;font-weight:900;display:grid;place-items:center;flex:none}
+.call{flex:1;background:linear-gradient(#262a6e,#11122b);color:#fff;display:flex;flex-direction:column;align-items:center;padding:60px 24px 60px;text-align:center}
+.call .av{width:110px;height:110px;font-size:40px;background:#4d52d6}
+.call h2{font-size:30px;margin-top:18px}.call .st{opacity:.8;font-size:17px}
+.cbtns{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;width:100%}
+.cb{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:700}
+.cb span{width:68px;height:68px;border-radius:50%;background:#ffffff26;display:grid;place-items:center}
+.cb.on span{background:#fff;color:#262a6e}.cb.end span{background:#e5403e}.cb .ic{width:28px;height:28px}
+.sheet{position:absolute;inset:0;background:#0d0e1880;display:flex;align-items:flex-end;z-index:8;animation:fade .2s}
+.sheet>div{background:#fff;color:var(--ink);width:100%;border-radius:26px 26px 0 0;padding:22px 20px 34px;animation:pop .25s ease-out}
+.sheet h2{margin-top:0}
+@keyframes fade{from{opacity:0}}
+.ok{width:96px;height:96px;border-radius:50%;background:var(--okbg);color:var(--ok);display:grid;place-items:center;margin:30px auto 10px}
+.ok .ic{width:52px;height:52px;stroke-width:2.5}
+#toast{position:absolute;left:16px;right:16px;bottom:96px;background:#1d1f2e;color:#fff;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px;font-weight:700;z-index:10;opacity:0;translate:0 12px;pointer-events:none;transition:.25s}
+#toast.show{opacity:1;translate:0 0;pointer-events:auto}
+#toast .ic{color:#ffc552}#toast button{margin-left:auto;color:#a7aaff;font-weight:900;min-height:40px;padding:0 6px}
+.tag{font-size:12px;color:var(--mut);text-align:center;margin-top:16px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);gap:28px;justify-items:center}.guide{max-width:520px;order:2}}
+@media (max-width:460px){.wrap{padding:0}.phone{width:100vw;height:100dvh;border-radius:0;padding:0;box-shadow:none}.app{border-radius:0}.island,.guide{display:none}}
+</style></head><body>
+<div class="wrap">
+<section class="guide">
+<h1>Role Model: high-fidelity prototype</h1>
+<p>A training app that helps people spot AI-powered scams before they act. Tap through the phone to try the four task flows. All data is made up.</p>
+<ol>
+<li><b>Practice a scenario<span class="lvl">Simple</span></b><span>Home, tap a scenario card, read the chat, pick an answer, read the outcome.</span></li>
+<li><b>See your streak and badges<span class="lvl">Simple</span></b><span>Tap Profile in the bottom bar or the streak button.</span></li>
+<li><b>Edit trusted contacts<span class="lvl">Moderate</span></b><span>Tap Edit trusted contacts on Home, then add, edit or remove someone.</span></li>
+<li><b>Check a real message<span class="lvl">Complex</span></b><span>Tap Check a real message, describe it, answer the questions, then call a trusted contact.</span></li>
+</ol>
+<button class="rst" id="rst">Reset prototype</button>
+<p class="note">CSCI 4800 · Group 5 · Achiu, Athreya, Malimban, Rathod</p>
+</section>
+<div class="phone"><div class="app" id="app">
+<div class="island"></div>
+<div class="sb"><span id="clk">9:41</span><span style="display:flex;gap:6px;align-items:center">
+<svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><i></i></span></div>
+<div id="scr"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div class="hi"></div>
+</div></div>
+</div>
+<script>
+{
+  const findElf = rudolph => document.querySelector(rudolph);
+  const scrubChimney = dasher => String(dasher).replace(/[&<>"']/g, dancer => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[dancer]);
+  const ornamentPaths = {
+    back: '<path d="M15 5l-7 7 7 7"/>',
+    right: '<path d="M9 5l7 7-7 7"/>',
+    flame: '<path d="M12 2.5c1 4 5.5 5.5 5.5 10.5a5.5 5.5 0 0 1-11 0c0-2.6 1.4-3.8 2-5.3.8 1.4 1.7 2.1 2.6 2.1-.6-2.8 0-5.2.9-7.3z"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6 8-6s7 1.5 8 6"/>',
+    home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+    shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+    people: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.8 3.4-5.5 6.5-5.5s5.7 1.7 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M16.5 14.6c2.6.2 4.4 1.8 5 5"/>',
+    phone: '<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    pen: '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+    trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7"/>',
+    alert: '<path d="M12 3.5l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.5"/>',
+    msg: '<path d="M4 5h16v11H9l-5 4z"/>',
+    gift: '<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S12 8 12 8s6-1 6-3.5S14 4 12 8"/>',
+    box: '<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',
+    bank: '<path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/>',
+    star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+    link: '<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>',
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+    spk: '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',
+    x: '<path d="M6 6l12 12M18 6L6 18"/>'
+  };
+  const hangOrnament = (prancer, vixen = '') => `<svg class="ic ${vixen}" viewBox="0 0 24 24" aria-hidden="true">${ornamentPaths[prancer]}</svg>`;
+  const sleighRides = [{
+    id: 'boss',
+    icon: 'gift',
+    c: '#3b3fb6',
+    title: 'Your boss needs gift cards',
+    kind: 'Text message',
+    from: 'Mark (Boss)',
+    sub: 'New number · (404) 555-0199',
+    badge: 'Gift card guard',
+    msgs: ["Hi, it's Mark. I'm stuck in back-to-back meetings and can't talk right now.", "I need you to buy 4 Apple gift cards for a client, $200 each. It's urgent.", "Send me photos of the codes when you have them. Please keep this between us for now."],
+    opts: [{
+      t: 'Buy the cards and send the codes',
+      v: 'scam',
+      h: 'You got scammed',
+      e: "Gift card codes work like cash. Once you send a photo of the code, the money is gone and nobody can trace it."
+    }, {
+      t: 'Call Mark on the number you already have saved',
+      v: 'safe',
+      h: 'Great catch',
+      e: "Calling a number you already trust is the fastest way to check. The real Mark would have no idea what you are talking about."
+    }, {
+      t: 'Text back and ask why he needs them',
+      v: 'risky',
+      h: 'Risky move',
+      e: "A scammer always has a good answer ready. Texting back keeps you talking to them. Check through a different channel instead."
+    }],
+    clues: ['It came from a number you have never seen', 'He says he cannot talk on the phone', 'Real bosses do not pay clients with gift cards', 'It is urgent and asks you to keep it secret']
+  }, {
+    id: 'friend',
+    icon: 'msg',
+    c: '#0f7c8a',
+    title: 'A friend needs money fast',
+    kind: 'Text message',
+    from: 'Jess',
+    sub: 'New number · (678) 555-0123',
+    badge: 'Friend checker',
+    msgs: ["Hey!! It's Jess. I dropped my phone in a lake lol, this is my new number", "Really embarrassing but I'm stuck at the airport and my card got declined", "Can you Zelle me $350? I'll pay you back tonight I promise"],
+    opts: [{
+      t: 'Send the $350 so she is not stuck',
+      v: 'scam',
+      h: 'You got scammed',
+      e: "AI can copy the way your friends text. Payment app transfers are almost impossible to undo once they go through."
+    }, {
+      t: 'Call Jess on her old number or ask something only she would know',
+      v: 'safe',
+      h: 'Great catch',
+      e: "A quick call or a personal question is something a scammer can't fake. If her old phone really is gone, a mutual friend can confirm."
+    }, {
+      t: 'Send half to help a little',
+      v: 'scam',
+      h: 'Still a scam',
+      e: "Sending a smaller amount still pays the scammer. They will usually come back and ask for the rest."
+    }],
+    clues: ['A "new number" story so you cannot check the old one', 'A stressful situation that needs money now', 'A payment app that cannot be reversed', 'A promise to pay you back quickly']
+  }, {
+    id: 'bank',
+    icon: 'bank',
+    c: '#8a4bbf',
+    title: 'Your bank calls about fraud',
+    kind: 'Phone call',
+    from: '"First National Bank"',
+    sub: 'Caller ID · (800) 555-0100',
+    badge: 'Bank smart',
+    call: 1,
+    msgs: ["Hello, this is Daniel from the fraud team at First National Bank.", "We blocked a $1,240 charge in Miami. Was that you?", "To lock your account, I'm texting you a 6-digit code. Please read it back to me."],
+    opts: [{
+      t: 'Read the code back so they can lock the account',
+      v: 'scam',
+      h: 'You got scammed',
+      e: "That code is the key to your account. Your real bank will never ask you to read a code back to them."
+    }, {
+      t: 'Hang up and call the number on the back of your card',
+      v: 'safe',
+      h: 'Great catch',
+      e: "Caller ID can be faked. Calling the number printed on your card means you know who you are really talking to."
+    }, {
+      t: 'Ask them to confirm your address first',
+      v: 'risky',
+      h: 'Risky move',
+      e: "Scammers often already know your address from data leaks. Getting it right does not prove they are your bank."
+    }],
+    clues: ['Caller ID shows the bank, but that can be faked', 'A scary charge to make you panic', 'They ask you to read back a code', 'They want you to act during the call']
+  }, {
+    id: 'pkg',
+    icon: 'box',
+    c: '#c2620f',
+    title: 'Your package is on hold',
+    kind: 'Text message',
+    from: 'USPS Alerts',
+    sub: 'Short code · 28763',
+    badge: 'Link skeptic',
+    msgs: ["USPS: Your package is on hold due to an incomplete address.", "Please pay the $1.99 redelivery fee within 24 hours or it will be returned: usps-redelivery-help.com"],
+    opts: [{
+      t: 'Tap the link and pay the $1.99',
+      v: 'scam',
+      h: 'You got scammed',
+      e: "The fee is small so you don't think twice. The real goal is your card number, which they can then use for much bigger charges."
+    }, {
+      t: 'Open the official USPS app or site and type in your tracking number',
+      v: 'safe',
+      h: 'Great catch',
+      e: "Going to the real site yourself means you never touch the fake link. If there is a real problem, it will show up there."
+    }, {
+      t: 'Reply STOP to make the texts stop',
+      v: 'risky',
+      h: 'Risky move',
+      e: "Replying tells the scammer your number is real and active, so you may get even more scam texts."
+    }],
+    clues: ['A web address that is not usps.com', 'A short deadline', 'A small fee to lower your guard', 'You may not even be expecting a package']
+  }];
+  const stockingStuffers = [{
+    id: 'streak',
+    n: '3-day streak',
+    i: 'flame',
+    c: '#e66b1a'
+  }, {
+    id: 'first',
+    n: 'First catch',
+    i: 'star',
+    c: '#d9a400'
+  }, ...sleighRides.map(comet => ({
+    id: comet.id,
+    n: comet.badge,
+    i: comet.icon,
+    c: comet.c
+  })), {
+    id: 'check',
+    n: 'Checked a real message',
+    i: 'shield',
+    c: '#18794e'
+  }];
+  const santaQuestions = [['money', 'Is it asking for money, gift cards, or a payment?', 'Asks for money or gift cards'], ['code', 'Is it asking for a password, PIN, or code?', 'Asks for a password or code'], ['rush', 'Is it urgent, or does it ask you to keep it secret?', 'Pushes you to hurry or keep quiet'], ['new', 'Is this a new number, email, or account for this person?', 'Comes from a new or unknown contact']];
+  const naughtyWords = [[/gift ?card/i, 'Mentions gift cards'], [/zelle|venmo|cash ?app|paypal|wire|bitcoin|crypto/i, 'Asks for a hard-to-undo payment'], [/password|pin\b|code/i, 'Mentions a password or code'], [/urgent|right now|immediately|asap|24 hours|today/i, 'Uses rushed wording'], [/secret|between us|don'?t tell/i, 'Asks you to keep it secret'], [/https?:|www\.|\.com|\.net|click|link/i, 'Contains a link'], [/new number|lost my phone|new phone/i, 'Says they have a new number']];
+  const grinchLetter = "Hi Grandma it's me, I'm in trouble and I lost my phone so this is a new number. Please don't tell Mom. I need $500 in gift cards right now to pay a fine.";
+  let northPole,
+    sleighTimer = 0,
+    jingleClock = 0;
+  const freshSnow = () => {
+    clearTimeout(sleighTimer);
+    clearInterval(jingleClock);
+    northPole = {
+      streak: 3,
+      done: {},
+      badges: new Set(['streak']),
+      contacts: [{
+        n: 'Maya Rivera',
+        r: 'Daughter',
+        p: '(706) 555-0142'
+      }, {
+        n: 'Sam Okafor',
+        r: 'Neighbor',
+        p: '(706) 555-0187'
+      }, {
+        n: 'First National Bank',
+        r: 'Bank, from my card',
+        p: '(800) 555-0100'
+      }],
+      stack: [['home', {}]],
+      chk: {
+        src: 'Text',
+        txt: '',
+        a: {}
+      }
+    };
+    lightTheTree();
+  };
+  const currentChimney = () => northPole.stack[northPole.stack.length - 1];
+  const dashAway = (cupid, donner = {}) => {
+    northPole.stack.push([cupid, donner]);
+    lightTheTree();
+  };
+  const returnSleigh = () => {
+    if (northPole.stack.length > 1) northPole.stack.pop();
+    lightTheTree();
+  };
+  const landOnRoof = blitzen => {
+    northPole.stack = [[blitzen, {}]];
+    lightTheTree();
+  };
+  const elfInitials = tinsel => tinsel.replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean).slice(0, 2).map(holly => holly[0]).join('').toUpperCase() || '?';
+  const wrappingPaper = ['#3b3fb6', '#0f7c8a', '#8a4bbf', '#c2620f', '#18794e'];
+  let cocoaTimer;
+  const serveCocoa = (mistletoe, gingerbread) => {
+    const candyCane = findElf('#toast');
+    candyCane.innerHTML = mistletoe + (gingerbread ? '<button data-act="undo">Undo</button>' : '');
+    candyCane.classList.add('show');
+    clearTimeout(cocoaTimer);
+    cocoaTimer = setTimeout(() => candyCane.classList.remove('show'), 3200);
+  };
+  const fillStocking = snowflake => {
+    if (northPole.badges.has(snowflake)) return;
+    northPole.badges.add(snowflake);
+    const frosty = stockingStuffers.find(icicle => icicle.id === snowflake);
+    setTimeout(() => serveCocoa(hangOrnament('star', 'fill') + 'Badge earned: ' + frosty.n), 400);
+  };
+  const wreathHeader = (eggnog, cocoa = '', sugarPlum = '') => `<div class="nav"><button class="bk" data-act="back" aria-label="Back">${hangOrnament('back')}Back</button>${sugarPlum}<div class="tt"><b>${eggnog}</b>${cocoa ? `<small>${cocoa}</small>` : ''}</div></div>`;
+  const garlandTabs = nutcracker => `<nav class="tabs">${[['home', 'home', 'Home'], ['check1', 'shield', 'Check'], ['contacts', 'people', 'Contacts'], ['profile', 'user', 'Profile']].map(([wreath, garland, ribbon]) => `<button class="tab ${nutcracker === wreath ? 'on' : ''}" data-root="${wreath}" ${nutcracker === wreath ? 'aria-current="page"' : ''}>${hangOrnament(garland)}${ribbon}</button>`).join('')}</nav>`;
+  const candyCaneSteps = bow => `<div class="steps">${[1, 2, 3].map(sled => `<i class="${sled <= bow ? 'on' : ''}"></i>`).join('')}</div><div class="stp">Step ${bow} of 3</div>`;
+  const workshopScreens = {
+    home: () => `<div class="top"><div class="brand"><span class="logo">${hangOrnament('shield')}</span>Role Model</div>
+<button class="streak" data-root="profile" aria-label="${northPole.streak} day streak. Open profile">${hangOrnament('flame', 'fill')}${northPole.streak}-day streak</button></div>
+<div class="body"><h2>Pick a scenario to start practicing</h2><p class="lead">Each one is a fake scam. Nothing you do here is real.</p>
+<div class="cards">${sleighRides.map(snowball => `<button class="card" data-go="chat" data-id="${snowball.id}"><span class="thumb" style="--c:${snowball.c}">${hangOrnament(snowball.icon)}</span><span class="ct"><b>${snowball.title}</b><small>${snowball.kind}${northPole.done[snowball.id] ? ' · <span class="done">Done</span>' : ' · Tap to start'}</small></span>${hangOrnament('right', 'chev')}</button>`).join('')}</div>
+<button class="checkbig" data-root="check1">${hangOrnament('shield')}<span><b>Check a real message</b><small>Got something that feels off? We'll walk you through it.</small></span>${hangOrnament('right')}</button>
+<button class="sec" data-root="contacts">${hangOrnament('people')}Edit trusted contacts</button></div>${garlandTabs('home')}`,
+    chat: mittens => {
+      const scarf = sleighRides.find(chestnut => chestnut.id === mittens.id);
+      return wreathHeader(scarf.from, scarf.sub, `<span class="av" style="--c:${scarf.c}">${scarf.call ? hangOrnament('phone') : elfInitials(scarf.from)}</span>`) + `<div class="body chat" id="chat"><span class="day">${scarf.call ? 'Incoming call · Transcript' : 'Today 9:38 AM'}</span></div>`;
+    },
+    profile: () => {
+      const yuleLog = Object.keys(northPole.done).length;
+      return wreathHeader('Profile') + `<div class="body">
+<div class="me"><span class="av" style="--c:#3b3fb6">PR</span><b>Pat Rivera</b><small>Practicing since October 2026</small></div>
+<div class="stats"><div class="stat fire"><b>${northPole.streak}</b><span>day streak</span></div><div class="stat"><b>${yuleLog}</b><span>scenarios done</span></div><div class="stat"><b>${northPole.badges.size}</b><span>badges won</span></div></div>
+<h3>Badges</h3><div class="badges">${stockingStuffers.map(poinsettia => {
+        const fruitcake = northPole.badges.has(poinsettia.id);
+        return `<div class="bdg ${fruitcake ? '' : 'off'}"><span style="--bc:${poinsettia.c}">${hangOrnament(fruitcake ? poinsettia.i : 'lock')}</span>${poinsettia.n}</div>`;
+      }).join('')}</div>
+<div class="hd"><h3>Trusted contacts</h3><button class="mini" data-root="contacts">${hangOrnament('pen')}Edit</button></div>
+<div class="list">${northPole.contacts.map((carol, angel) => `<div class="li"><span class="av" style="--c:${wrappingPaper[angel % 5]}">${elfInitials(carol.n)}</span><span class="ct"><b>${scrubChimney(carol.n)}</b><small>${scrubChimney(carol.r)}</small></span></div>`).join('') || '<div class="li">No trusted contacts yet.</div>'}</div></div>${garlandTabs('profile')}`;
+    },
+    contacts: () => wreathHeader('Trusted contacts', 'People you can call to check a message') + `<div class="body">
+<p class="lead" style="margin-top:12px">When something feels off, these are the people you will call to check. Use numbers you already know are real.</p>
+<div class="list">${northPole.contacts.map((bells, toyBox) => `<div class="li"><span class="av" style="--c:${wrappingPaper[toyBox % 5]}">${elfInitials(bells.n)}</span><span class="ct"><b>${scrubChimney(bells.n)}</b><small>${scrubChimney(bells.r)} · <span class="nw">${scrubChimney(bells.p)}</span></small></span>
+<button class="mini" data-go="cform" data-i="${toyBox}" aria-label="Edit ${scrubChimney(bells.n)}">${hangOrnament('pen')}Edit</button><button class="mini del" data-act="del" data-i="${toyBox}" aria-label="Remove ${scrubChimney(bells.n)}">${hangOrnament('trash')}</button></div>`).join('') || '<div class="li"><span class="ct"><b>No trusted contacts yet</b><small>Add someone you trust below.</small></span></div>'}</div>
+<button class="btn" style="margin-top:16px" data-go="cform">${hangOrnament('plus')}Add a trusted contact</button></div>${garlandTabs('contacts')}`,
+    cform: chimney => {
+      const fireplace = chimney.i != null,
+        stocking = fireplace ? northPole.contacts[chimney.i] : {
+          n: '',
+          r: '',
+          p: ''
+        };
+      return wreathHeader(fireplace ? 'Edit contact' : 'Add a trusted contact') + `<form class="body" id="cf" novalidate>
+<label class="f" for="fn">Name</label><input class="inp" id="fn" value="${scrubChimney(stocking.n)}" autocomplete="off" placeholder="For example, Maya Rivera">
+<label class="f" for="fr">How do you know them?</label><input class="inp" id="fr" value="${scrubChimney(stocking.r)}" autocomplete="off" placeholder="For example, Daughter or Neighbor">
+<div class="chips" style="margin-top:8px">${['Family', 'Friend', 'Neighbor', 'Coworker', 'Bank'].map(snowman => `<button type="button" class="chip" data-act="rel" data-v="${snowman}">${snowman}</button>`).join('')}</div>
+<label class="f" for="fp">Phone number</label><input class="inp" id="fp" type="tel" value="${scrubChimney(stocking.p)}" placeholder="(706) 555-0100" inputmode="tel">
+<div class="help">Use a number you already had, not one from a suspicious message.</div><div class="err" id="ferr"></div>
+<button class="btn" style="margin-top:20px" type="submit">${hangOrnament('check')}${fireplace ? 'Save changes' : 'Add contact'}</button>
+<button class="btn ghost" style="margin-top:8px" type="button" data-act="back">Cancel</button></form>`;
+    },
+    check1: () => {
+      const elfHat = northPole.chk;
+      return wreathHeader('Check a message') + `<div class="body">${candyCaneSteps(1)}
+<h2>Tell us about the message</h2><p class="lead">We'll help you decide if it's safe. Nothing is sent to the person who messaged you.</p>
+<label class="f">Where did it come from?</label><div class="chips">${['Text', 'Email', 'Phone call', 'Social media'].map(reindeer => `<button class="chip ${elfHat.src === reindeer ? 'on' : ''}" data-act="src" data-v="${reindeer}" aria-pressed="${elfHat.src === reindeer}">${reindeer}</button>`).join('')}</div>
+<label class="f" for="mt">What does it say?</label><textarea class="inp" id="mt" placeholder="Type or paste the message here">${scrubChimney(elfHat.txt)}</textarea>
+<div class="help">You can also describe it in your own words, like "someone saying they are my grandson asked for money".</div>
+<button class="link" data-act="ex">Use an example message</button></div>
+<div class="foot"><button class="btn" id="send" data-act="send" ${elfHat.txt.trim().length < 4 ? 'disabled' : ''}>${hangOrnament('right')}Send for checking</button></div>`;
+    },
+    check2: () => {
+      const giftTag = northPole.chk.a,
+        peppermint = santaQuestions.every(marshmallow => giftTag[marshmallow[0]]);
+      return wreathHeader('Check a message') + `<div class="body">${candyCaneSteps(2)}
+<h2>A few quick questions</h2><p class="lead">Answer what you can. "Not sure" is okay.</p>
+${santaQuestions.map(([sprinkles, fudge]) => `<div class="qq"><p>${fudge}</p><div class="seg" role="group">${['Yes', 'No', 'Not sure'].map(pinecone => `<button class="${giftTag[sprinkles] === pinecone ? 'on' : ''}" data-act="ans" data-k="${sprinkles}" data-v="${pinecone}" aria-pressed="${giftTag[sprinkles] === pinecone}">${pinecone}</button>`).join('')}</div></div>`).join('')}</div>
+<div class="foot"><button class="btn" data-go="check3" ${peppermint ? '' : 'disabled'}>${peppermint ? 'See my results' : 'Answer all 4 to continue'}</button></div>`;
+    },
+    check3: () => {
+      const evergreen = checkNaughtyList();
+      const sleighBell = evergreen.lv === 'high' ? 'scam' : evergreen.lv === 'med' ? 'risky' : 'safe';
+      const northStar = {
+        high: 'High risk: this looks like a scam',
+        med: 'Be careful: some warning signs',
+        low: 'Low risk, but stay careful'
+      }[evergreen.lv];
+      return wreathHeader('Check a message') + `<div class="body">${candyCaneSteps(3)}
+<div class="risk v-${sleighBell}"><div class="big">${hangOrnament(evergreen.lv === 'low' ? 'check' : 'alert')}${northStar}</div>
+${evergreen.why.length ? `<ul>${evergreen.why.map(elfShoe => `<li>${elfShoe}</li>`).join('')}</ul>` : '<p style="margin:8px 0 0">We did not find common scam signs. If anything still feels off, check anyway.</p>'}
+<div class="quote">${northPole.chk.src}: "${scrubChimney(northPole.chk.txt.slice(0, 140))}${northPole.chk.txt.length > 140 ? '…' : ''}"</div></div>
+<h3>What to do now</h3><ol class="do"><li>Don't reply, tap any links, or send money yet.</li><li>Contact the person using a number you already had, not the one in the message.</li><li>Call a trusted contact for a second opinion.</li></ol></div>
+<div class="foot"><button class="btn" data-go="pick">${hangOrnament('phone')}Call a trusted contact</button><button class="btn ghost" style="margin-top:8px" data-root="home">I'm done for now</button></div>`;
+    },
+    pick: () => wreathHeader('Who do you want to call?') + `<div class="body"><p class="lead" style="margin-top:12px">Pick someone you trust to help you check.</p>
+<div class="list">${northPole.contacts.map((jollyElf, tinyTim) => `<div class="li"><span class="av" style="--c:${wrappingPaper[tinyTim % 5]}">${elfInitials(jollyElf.n)}</span><span class="ct"><b>${scrubChimney(jollyElf.n)}</b><small>${scrubChimney(jollyElf.r)} · <span class="nw">${scrubChimney(jollyElf.p)}</span></small></span><button class="mini" style="background:var(--okbg);color:var(--ok)" data-go="call" data-i="${tinyTim}">${hangOrnament('phone')}Call</button></div>`).join('') || '<div class="li"><span class="ct"><b>No trusted contacts yet</b></span></div>'}</div>
+<button class="sec" data-go="cform">${hangOrnament('plus')}Add a trusted contact</button></div>`,
+    call: starTopper => {
+      const snowGlobe = northPole.contacts[starTopper.i];
+      return `<div class="call"><span class="av">${elfInitials(snowGlobe.n)}</span><h2>${scrubChimney(snowGlobe.n)}</h2><div class="st" id="cst">Calling…</div><div class="st" style="font-size:14px;margin-top:4px">${scrubChimney(snowGlobe.p)}</div>
+<div class="cbtns"><button class="cb" data-act="tog">${'<span>' + hangOrnament('mic') + '</span>'}Mute</button><button class="cb end" data-act="end" aria-label="End call"><span>${hangOrnament('phone')}</span>End</button><button class="cb" data-act="tog"><span>${hangOrnament('spk')}</span>Speaker</button></div></div>`;
+    },
+    done: iceSkate => `<div class="body" style="text-align:center"><div class="ok">${hangOrnament('check')}</div><h2>${iceSkate.scam ? 'Nice work. You stopped a scam.' : 'Good call. You checked first.'}</h2>
+<p class="lead">${iceSkate.scam ? "You didn't reply or send anything. You can block the sender and report the message to your phone carrier by forwarding it to 7726." : 'Checking with someone you trust is always worth it, even when the message turns out to be real.'}</p>
+<button class="btn" data-root="home">Back to home</button><button class="btn ghost" style="margin-top:8px" data-root="profile">See my badges</button></div>`
+  };
+  function checkNaughtyList() {
+    const {
+      a: hotCider,
+      txt: cranberry
+    } = northPole.chk;
+    let popcornString = 0,
+      advent = [];
+    santaQuestions.forEach(([nativity,, silentNight]) => {
+      if (hotCider[nativity] === 'Yes') {
+        popcornString++;
+        advent.push(silentNight);
+      } else if (hotCider[nativity] === 'Not sure') popcornString += .5;
+    });
+    naughtyWords.forEach(([jingle, frostLight]) => {
+      if (jingle.test(cranberry)) {
+        popcornString += .75;
+        if (!advent.includes(frostLight)) advent.push(frostLight);
+      }
+    });
+    return {
+      lv: popcornString >= 2.5 ? 'high' : popcornString >= 1 ? 'med' : 'low',
+      why: advent.slice(0, 5)
+    };
+  }
+  function lightTheTree() {
+    clearTimeout(sleighTimer);
+    clearInterval(jingleClock);
+    const [winterCap, candleGlow] = currentChimney();
+    const merryElf = findElf('#scr');
+    merryElf.innerHTML = workshopScreens[winterCap](candleGlow);
+    findElf('#app').classList.toggle('dark', winterCap === 'call');
+    const santaHat = merryElf.querySelector('.body');
+    if (santaHat) santaHat.scrollTop = 0;
+    if (winterCap === 'chat') singCarol(candleGlow.id);
+    if (winterCap === 'call') jingleBells();
+    const twinkle = findElf('#mt');
+    if (twinkle) twinkle.addEventListener('input', () => {
+      northPole.chk.txt = twinkle.value;
+      findElf('#send').disabled = twinkle.value.trim().length < 4;
+    });
+    const snowDrift = findElf('#cf');
+    if (snowDrift) snowDrift.addEventListener('submit', rudolph2 => {
+      rudolph2.preventDefault();
+      wrapPresent(candleGlow);
+    });
+  }
+  function singCarol(dasher2, dancer2) {
+    const prancer2 = sleighRides.find(blitzen2 => blitzen2.id === dasher2),
+      vixen2 = findElf('#chat');
+    let comet2 = 0;
+    const cupid2 = dancer2 || matchMedia('(prefers-reduced-motion:reduce)').matches;
+    const donner2 = () => {
+      const tinsel2 = vixen2.querySelector('.typing');
+      if (tinsel2) tinsel2.remove();
+      if (comet2 < prancer2.msgs.length) {
+        vixen2.insertAdjacentHTML('beforeend', `<div class="bub in">${prancer2.call ? '<small>Caller</small>' : ''}${prancer2.msgs[comet2++]}</div>`);
+        if (comet2 < prancer2.msgs.length && !cupid2) vixen2.insertAdjacentHTML('beforeend', '<div class="bub in typing"><i></i><i></i><i></i></div>');
+        vixen2.scrollTop = vixen2.scrollHeight;
+        sleighTimer = setTimeout(donner2, cupid2 ? 0 : 1100);
+      } else {
+        vixen2.insertAdjacentHTML('beforeend', `<div class="ask"><p>What would you do?</p>${prancer2.opts.map((holly2, mistletoe2) => `<button class="opt" data-act="pick" data-j="${mistletoe2}"><span class="k">${'ABC'[mistletoe2]}</span>${holly2.t}</button>`).join('')}</div>`);
+        vixen2.scrollTop = vixen2.scrollHeight;
+      }
+    };
+    donner2();
+  }
+  function unwrapGift(gingerbread2) {
+    const candyCane2 = currentChimney()[1].id,
+      snowflake2 = sleighRides.find(cocoa2 => cocoa2.id === candyCane2),
+      frosty2 = snowflake2.opts[gingerbread2],
+      icicle2 = findElf('#chat');
+    icicle2.querySelector('.ask').remove();
+    icicle2.insertAdjacentHTML('beforeend', `<div class="bub out">${frosty2.t}</div>`);
+    const eggnog2 = {
+      safe: 'Safe choice',
+      risky: 'Risky',
+      scam: 'Scam'
+    }[frosty2.v];
+    setTimeout(() => {
+      icicle2.insertAdjacentHTML('beforeend', `<div class="res v-${frosty2.v}"><span class="pill">${hangOrnament(frosty2.v === 'safe' ? 'check' : 'alert')}${eggnog2}</span><h4>${frosty2.h}</h4><p>${frosty2.e}</p>
+<b>Clues you could spot</b><ul class="clues" style="margin-top:6px">${snowflake2.clues.map(sugarPlum2 => `<li>${hangOrnament('alert')}${sugarPlum2}</li>`).join('')}</ul>
+<div class="row2"><button class="btn ghost" data-act="retry">Try again</button><button class="btn" data-act="back">More scenarios</button></div></div>`);
+      icicle2.querySelector('.res').scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }, 350);
+    if (frosty2.v === 'safe') {
+      northPole.done[candyCane2] = 1;
+      fillStocking('first');
+      fillStocking(candyCane2);
+    }
+  }
+  function jingleBells() {
+    let nutcracker2 = 0;
+    sleighTimer = setTimeout(() => {
+      const wreath2 = findElf('#cst');
+      if (!wreath2) return;
+      wreath2.textContent = '0:00';
+      jingleClock = setInterval(() => {
+        nutcracker2++;
+        wreath2.textContent = Math.floor(nutcracker2 / 60) + ':' + String(nutcracker2 % 60).padStart(2, '0');
+      }, 1000);
+    }, 1800);
+  }
+  function wrapPresent(garland2) {
+    const ribbon2 = findElf('#fn').value.trim(),
+      bow2 = findElf('#fr').value.trim() || 'Trusted contact',
+      sled2 = findElf('#fp').value.trim();
+    if (!ribbon2 || sled2.replace(/\D/g, '').length < 7) {
+      findElf('#ferr').textContent = !ribbon2 ? 'Please add a name.' : 'Please add a full phone number.';
+      return;
+    }
+    const snowball2 = sled2.replace(/\D/g, '').slice(-10);
+    const mittens2 = {
+      n: ribbon2,
+      r: bow2,
+      p: snowball2.length === 10 ? `(${snowball2.slice(0, 3)}) ${snowball2.slice(3, 6)}-${snowball2.slice(6)}` : sled2
+    };
+    if (garland2.i != null) northPole.contacts[garland2.i] = mittens2;else northPole.contacts.push(mittens2);
+    northPole.stack.pop();
+    lightTheTree();
+    serveCocoa(hangOrnament('check') + (garland2.i != null ? 'Contact updated' : scrubChimney(ribbon2) + ' added to trusted contacts'));
+  }
+  let lostMitten;
+  findElf('#app').addEventListener('click', scarf2 => {
+    const chestnut2 = scarf2.target.closest('[data-go],[data-root],[data-act]');
+    if (!chestnut2) return;
+    const yuleLog2 = chestnut2.dataset;
+    if (yuleLog2.go) {
+      const poinsettia2 = {};
+      if (yuleLog2.id) poinsettia2.id = yuleLog2.id;
+      if (yuleLog2.i != null) poinsettia2.i = +yuleLog2.i;
+      return dashAway(yuleLog2.go, poinsettia2);
+    }
+    if (yuleLog2.root) return landOnRoof(yuleLog2.root);
+    switch (yuleLog2.act) {
+      case 'back':
+        return returnSleigh();
+      case 'pick':
+        return unwrapGift(+yuleLog2.j);
+      case 'retry':
+        {
+          const fruitcake2 = findElf('#chat');
+          fruitcake2.querySelectorAll('.bub.out,.res').forEach(carol2 => carol2.remove());
+          fruitcake2.querySelectorAll('.bub.in').forEach(angel2 => angel2.remove());
+          return singCarol(currentChimney()[1].id, 1);
+        }
+      case 'del':
+        {
+          const bells2 = +yuleLog2.i;
+          lostMitten = [bells2, northPole.contacts[bells2]];
+          northPole.contacts.splice(bells2, 1);
+          lightTheTree();
+          return serveCocoa(scrubChimney(lostMitten[1].n) + ' removed', 1);
+        }
+      case 'undo':
+        if (lostMitten) {
+          northPole.contacts.splice(lostMitten[0], 0, lostMitten[1]);
+          lostMitten = null;
+          lightTheTree();
+          findElf('#toast').classList.remove('show');
+        }
+        return;
+      case 'rel':
+        findElf('#fr').value = yuleLog2.v;
+        return;
+      case 'src':
+        northPole.chk.src = yuleLog2.v;
+        return lightTheTree();
+      case 'ex':
+        northPole.chk.txt = grinchLetter;
+        return lightTheTree();
+      case 'send':
+        northPole.chk.a = {};
+        return dashAway('check2');
+      case 'ans':
+        northPole.chk.a[yuleLog2.k] = yuleLog2.v;
+        return lightTheTree();
+      case 'tog':
+        chestnut2.classList.toggle('on');
+        return;
+      case 'end':
+        clearInterval(jingleClock);
+        findElf('#scr').insertAdjacentHTML('beforeend', `<div class="sheet"><div><h2>How did the call go?</h2><p class="lead">This helps you remember what to do next time.</p>
+<button class="btn red" data-act="fin" data-v="1">They said it's a scam. I won't respond</button><button class="btn ghost" style="margin-top:8px" data-act="fin" data-v="0">They confirmed it's real</button></div></div>`);
+        return;
+      case 'fin':
+        fillStocking('check');
+        northPole.chk = {
+          src: 'Text',
+          txt: '',
+          a: {}
+        };
+        northPole.stack = [['home', {}], ['done', {
+          scam: yuleLog2.v === '1'
+        }]];
+        return lightTheTree();
+    }
+  });
+  findElf('#rst').addEventListener('click', freshSnow);
+  freshSnow();
+}
+</script></body></html>
